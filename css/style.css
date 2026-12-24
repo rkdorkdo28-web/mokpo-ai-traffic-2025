@@ -1,0 +1,34 @@
+html { scroll-behavior: smooth; }
+body { word-break: keep-all; overflow-wrap: anywhere; }
+.anchor { scroll-margin-top: 68px; }
+
+/* 스크롤 등장 */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* 히어로 도로 애니메이션 */
+.car { animation: drive linear infinite; }
+@keyframes drive { from { transform: translateX(-160px); } to { transform: translateX(1360px); } }
+.car-rev { animation: drive-rev linear infinite; }
+@keyframes drive-rev { from { transform: translateX(1360px); } to { transform: translateX(-160px); } }
+.scan { animation: scan 3s ease-in-out infinite; }
+@keyframes scan { 0%,100% { opacity: .12; } 50% { opacity: .34; } }
+.dash { stroke-dasharray: 8 10; animation: dash 1.6s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -36; } }
+.pop { animation: pop .25s ease both; }
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* 지도 */
+.mokpo-map { height: 480px; background: #0d1f42; }
+@media (max-width: 640px) { .mokpo-map { height: 380px; } }
+.map-pin { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.leaflet-popup-content { font-size: 14px; line-height: 1.55; word-break: keep-all; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .car, .car-rev, .scan, .dash, .pop { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* 발표 모드 */
+.slide .mokpo-map { height: 370px; }
